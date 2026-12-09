@@ -1,101 +1,104 @@
+
+
 # Conway's Game of Life
 
 **Course:** SE307 – Software Engineering  
-**Topic Code:** SE307-52  
-**Project Type:** Individual Project
+**Topic Code:** SE307-52
 
-## 1. Project Overview
+## 1. About the Project
 
-Conway's Game of Life is a cellular automaton originally created by mathematician John Horton Conway.
+This project is a Python implementation of Conway's Game of Life. It is a cellular automaton where cells live, die, or become alive depending on the number of living cells around them.
 
-This project implements the simulation using Python and Tkinter. It uses a two-dimensional grid in which every cell can be either alive or dead. The state of each cell changes between generations according to four mathematical rules.
+The simulation runs on a grid where each cell has two possible states: alive or dead. The cells change their states automatically from one generation to the next by following four simple rules.
 
-The application provides an interactive graphical interface that allows users to create patterns, control the simulation, observe population changes, and save or load their configurations.
+I developed this project to understand how cellular automata work and how they can be implemented using Python. I also wanted to make the simulation interactive, so users can create their own patterns and see how they develop over time.
 
 ## 2. Rules of the Game
 
 The simulation follows four rules:
 
 1. **Underpopulation:** A living cell with fewer than two living neighbours dies.
-2. **Survival:** A living cell with two or three living neighbours survives.
+2. **Survival:** A living cell with two or three living neighbours stays alive.
 3. **Overpopulation:** A living cell with more than three living neighbours dies.
 4. **Reproduction:** A dead cell with exactly three living neighbours becomes alive.
 
-All cells are evaluated using the same generation of the grid before the next generation is displayed.
+These rules are applied to all cells at the same time when moving to the next generation.
 
-## 3. Implemented Features
+## 3. Project Features
 
-### Simulation
-- 40 × 80 interactive grid.
-- Manual cell activation and deactivation using mouse clicks.
-- Automatic simulation with Start and Pause controls.
-- Manual advancement to the next generation.
-- Adjustable simulation speed (50–1000 milliseconds).
-- Random pattern generation.
+The application includes the following features:
+
+- A 40 × 80 interactive grid.
+- Clicking on cells to make them alive or dead.
+- Starting and pausing the simulation.
+- Moving forward one generation at a time.
+- Generating random patterns.
+- Changing the simulation speed.
+- Fullscreen and windowed modes.
+- A counter showing the current generation.
+- A counter showing the number of living cells.
+- A selection of 12 built-in patterns.
+- Saving and loading patterns using JSON files.
+- Resetting the generation counter.
+- Clearing the entire grid.
+- Keyboard shortcuts.
 
 ### Built-in Patterns
 
-The application includes 12 predefined patterns:
+The application includes these 12 patterns:
 
-- Block
-- Beehive
-- Loaf
-- Boat
-- Blinker
-- Toad
-- Beacon
-- Glider
-- Lightweight Spaceship
-- R-Pentomino
-- Acorn
-- Gosper Glider Gun
-
-### Interface
-- Fullscreen and windowed modes.
-- Live generation counter.
-- Living-cell counter.
-- Simulation status indicator.
-- Keyboard shortcuts.
+1. Block
+2. Beehive
+3. Loaf
+4. Boat
+5. Blinker
+6. Toad
+7. Beacon
+8. Glider
+9. Lightweight Spaceship
+10. R-Pentomino
+11. Acorn
+12. Gosper Glider Gun
 
 ### Population Statistics
-A separate statistics window provides:
+
+I also added a separate statistics window to observe how the population changes during the simulation.
+
+It displays:
+
 - Current population.
-- Peak population.
+- Highest population reached.
 - Average population.
 - Number of recorded samples.
-- Population history graph.
+- A graph showing population changes across generations.
 
-The application records up to 1,000 population samples.
-
-### File Management
-- Save grid configurations in JSON format.
-- Load previously saved configurations.
-- Preserve generation numbers and population history.
-- Validate loaded grid dimensions and cell values.
+The application keeps a maximum of 1,000 population samples.
 
 ## 4. Technologies Used
 
-| Technology | Purpose |
+The project is written in Python and uses the following libraries:
+
+| Library | Purpose |
 |---|---|
-| Python | Main programming language |
-| Tkinter | Graphical user interface |
-| Tkinter Canvas | Grid and cell visualization |
-| Random | Random pattern generation |
+| Tkinter | Creating the graphical interface |
+| Tkinter Canvas | Drawing the grid and cells |
+| Random | Generating random patterns |
 | JSON | Saving and loading patterns |
 
-The project uses Python's standard library and does not require external datasets, APIs, or third-party Python packages.
+These libraries are included in Python's standard library, so no additional Python packages are needed.
 
-## 5. Installation and Execution
+## 5. How to Run the Project
 
 ### Requirements
-- Python 3 installed.
-- Tkinter available in the Python installation.
 
-### How to Run
+- Python 3 installed on your computer.
+- Tkinter support.
 
-1. Clone or download this repository.
-2. Open the project directory.
-3. Open a terminal in the project folder.
+### Running the Application
+
+1. Download or clone the GitHub repository.
+2. Open the project folder.
+3. Open a terminal in that folder.
 4. Run:
 
 ```bash
@@ -108,56 +111,65 @@ On Windows, you can also use:
 py main.py
 ```
 
-No additional pip installations are required.
+The application should open in fullscreen mode.
 
-## 6. Application Controls
+## 6. Controls and Keyboard Shortcuts
 
-| Control | Function |
+| Control | What it does |
 |---|---|
 | Start / Pause | Starts or pauses the simulation |
-| Next Generation | Advances one generation |
-| Random Pattern | Generates a random configuration |
-| Save Pattern | Saves the current grid and history |
-| Load Pattern | Loads a saved configuration |
+| Next Generation | Moves to the next generation |
+| Random Pattern | Creates a random arrangement of cells |
+| Save Pattern | Saves the current grid |
+| Load Pattern | Opens a previously saved grid |
 | Reset Generation | Resets the generation counter |
-| Statistics | Opens population statistics |
+| Statistics | Opens the statistics window |
 | Clear | Removes all living cells |
-| F11 | Toggles fullscreen |
-| Esc | Exits fullscreen |
-| Space | Starts or pauses |
-| N | Advances one generation |
-| R | Resets generation count |
-| C | Clears the grid |
-| H | Opens statistics |
-| Ctrl + S | Saves a pattern |
-| Ctrl + O | Loads a pattern |
 
-## 7. Main Implementation
+Keyboard shortcuts:
 
-The simulation is organized into several main functions:
+- Space: Start or pause.
+- N: Next generation.
+- R: Reset generation counter.
+- C: Clear the grid.
+- H: Open statistics.
+- Ctrl + S: Save pattern.
+- Ctrl + O: Load pattern.
+- F11: Toggle fullscreen.
+- Esc: Exit fullscreen.
 
-- `count_neighbors()`: Counts the living neighbours surrounding a cell.
-- `next_generation()`: Calculates the next state of the entire grid using Conway's rules.
-- `draw_cell()`: Updates the visual appearance of an individual cell.
-- `draw_all_cells()`: Redraws the complete grid.
-- `run_simulation()`: Controls automatic generation updates.
+## 7. How the Code Works
+
+The program is divided into different sections to make it easier to understand and maintain.
+
+Some of the main functions are:
+
+- `count_neighbors()`: Counts the living cells around a selected cell.
+- `next_generation()`: Applies the four rules and creates the next generation.
+- `draw_cell()`: Changes the appearance of a cell.
+- `draw_all_cells()`: Updates the complete grid.
+- `run_simulation()`: Runs the simulation automatically.
 - `toggle_simulation()`: Starts or pauses the simulation.
-- `load_pattern()`: Loads predefined patterns.
-- `save_pattern()`: Saves the current configuration.
-- `load_saved_pattern()`: Restores a saved configuration.
-- `update_statistics_window()`: Updates population statistics and the graph.
+- `load_pattern()`: Loads one of the built-in patterns.
+- `save_pattern()`: Saves the current grid and its history.
+- `load_saved_pattern()`: Loads a saved grid.
+- `update_statistics_window()`: Updates the population information and graph.
 
-A separate grid is created for each new generation to ensure that cell updates do not affect the calculations of other cells in the same generation.
+One important part of the implementation is that the program creates a new grid when calculating each generation. This prevents changes to one cell from affecting the calculations of other cells during the same generation.
 
 ## 8. Limitations
 
-- The simulation uses a fixed 40 × 80 grid.
-- Cells outside the grid boundaries are not included in neighbour calculations.
-- The application does not use wrap-around boundaries.
-- Saved configurations must match the application's grid dimensions.
+There are a few limitations in the current version:
+
+- The grid has a fixed size of 40 rows and 80 columns.
+- Cells outside the grid are not included in neighbour calculations.
+- Cells do not move from one edge of the grid to the opposite edge.
+- Saved patterns must use the same grid dimensions.
 - Population history is limited to 1,000 samples.
 
 ## 9. Project Structure
+
+The repository contains the following files:
 
 ```text
 conways-game-of-life/
@@ -167,24 +179,25 @@ conways-game-of-life/
 └── .gitignore
 ```
 
-## 10. External Libraries and AI Assistance
+## 10. External Code and AI Tools
 
-The project uses Python standard-library modules, including Tkinter, Random, and JSON.
+ChatGPT was used during development to help with planning, understanding Python concepts, improving the code, adding features, and fixing errors.
 
-ChatGPT was used as an AI assistance tool for project planning, code development, debugging, feature improvements, and understanding the implementation.
+The project uses Python's built-in libraries and does not depend on external datasets or APIs.
 
-The final application was integrated and tested by the student.
+## 11. Student Information and Contribution
 
-## 11. Individual Contribution
+**Name:** Muhammad Razeen Saeed  
+**Student Number:** 240201916  
+**GitHub Username:** raze en saeedrs431-sys
 
-**Student Name:** [Your Full Name]  
-**Student Number:** [Your Student Number]  
-**GitHub Username:** [Your GitHub Username]
-
-The student worked on project setup, application development, feature integration, testing, documentation, and final preparation, with AI assistance as described above.
+This is an individual project. I worked on setting up the repository, developing the application, adding and testing its features, and preparing the final project documentation. I also used ChatGPT as an assistant during development to help me understand and improve the code.
 
 ## 12. Presentation Video
 
-**Video Link:** [Insert presentation video link]
 
-The presentation will demonstrate the application, explain the simulation rules, and describe the main implementation decisions.
+
+
+
+
+**Video Link:** To be added after recording the final presentation.
