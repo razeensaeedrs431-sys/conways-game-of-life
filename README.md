@@ -176,7 +176,8 @@ conways-game-of-life/
 │
 ├── main.py
 ├── README.md
-└── .gitignore
+├── .gitignore
+└── Conways_Game_of_Life_Final_Project_Report_Muhammad_Razeen_Saeed..pdf
 ```
 
 ## 10. External Code and AI Tools
@@ -189,7 +190,7 @@ The project uses Python's built-in libraries and does not depend on external dat
 
 **Name:** Muhammad Razeen Saeed  
 **Student Number:** 240201916  
-**GitHub Username:** raze en saeedrs431-sys
+**GitHub Username:** razeensaeedrs431-sys
 
 This is an individual project. I worked on setting up the repository, developing the application, adding and testing its features, and preparing the final project documentation. I also used ChatGPT as an assistant during development to help me understand and improve the code.
 
