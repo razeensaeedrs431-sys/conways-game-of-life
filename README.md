@@ -55,4 +55,4 @@ Execution instructions will be finalized after implementation and testing.
 conways-game-of-life/
 ├── main.py
 ├── README.md
-└── .gitignore```
+└── .gitignore
