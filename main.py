@@ -7,9 +7,11 @@ import json
 # 1. APPLICATION SETTINGS
 # ==================================================
 
+# The board has 40 rows and 80 columns. A value of 1 means alive, and 0 means dead.
 ROWS = 40
 COLS = 80
 SIMULATION_SPEED = 250
+# Keep only the most recent 1,000 population measurements to control memory use.
 MAX_HISTORY = 1000
 
 BG_COLOR = "#F4F5F7"
@@ -24,6 +26,7 @@ ACCENT_HOVER = "#244BD0"
 GREEN_COLOR = "#268451"
 RED_COLOR = "#C0392B"
 
+# A two-dimensional list stores the state of every cell on the board.
 grid = [[0 for _ in range(COLS)] for _ in range(ROWS)]
 
 generation = 0
@@ -49,6 +52,8 @@ stats_samples_value = None
 # 2. BUILT-IN PATTERNS
 # ==================================================
 
+# Each built-in pattern is defined by the positions of its living cells.
+# load_pattern() places these relative positions onto the main grid.
 PATTERNS = {
     "Block": [
         (0, 0), (0, 1),
@@ -360,6 +365,8 @@ cell_rectangles = [
 ]
 
 
+# Rebuild the visible cells when the canvas size changes. This keeps the
+# board centred and makes it fit both fullscreen and windowed modes.
 def redraw_grid(event=None):
 
     global cell_size
@@ -445,11 +452,15 @@ def draw_all_cells():
 # 10. POPULATION HISTORY
 # ==================================================
 
+# Because living cells are stored as 1, adding all cell values gives the
+# current number of living cells.
 def current_population():
 
     return sum(sum(row) for row in grid)
 
 
+# append=True records a new generation; append=False updates the current
+# sample after a manual edit without increasing the generation count.
 def record_population(append=False):
 
     live_count = current_population()
@@ -636,6 +647,8 @@ def draw_population_chart(event=None):
     )
 
 
+# Show the current population and summarize the recorded history.
+# Peak and average use the retained history (at most 1,000 samples).
 def update_statistics_window():
 
     if statistics_window is None:
@@ -876,6 +889,8 @@ def update_stats():
 # 13. MOUSE INTERACTION
 # ==================================================
 
+# Convert a mouse click into a row and column, then switch that cell
+# between alive and dead. Editing is disabled while the board is running.
 def toggle_cell(event):
 
     if running or cell_size <= 0:
@@ -908,6 +923,8 @@ canvas.bind("<Button-1>", toggle_cell)
 # 14. COUNT NEIGHBOURS
 # ==================================================
 
+# Look at the eight positions around this cell. The min/max limits stop
+# the search at the edges; opposite sides of the board are not connected.
 def count_neighbors(row, col):
 
     neighbors = 0
@@ -933,6 +950,8 @@ def count_neighbors(row, col):
 # 15. NEXT GENERATION
 # ==================================================
 
+# Calculate all new cell states from the OLD grid before changing anything.
+# Updating cells one by one in the old grid would give incorrect results.
 def next_generation():
 
     global grid, generation
@@ -958,6 +977,7 @@ def next_generation():
                 if neighbors == 3:
                     new_grid[row][col] = 1
 
+    # Replace the old board only after every cell has been evaluated.
     grid = new_grid
 
     generation += 1
@@ -977,6 +997,8 @@ def step_generation():
 # 16. STOP SIMULATION
 # ==================================================
 
+# Cancel the waiting Tkinter callback so the simulation really stops
+# when the user pauses, clears the grid, or loads a different pattern.
 def stop_simulation():
 
     global running, after_id
@@ -1008,6 +1030,8 @@ def stop_simulation():
 # 17. AUTOMATIC SIMULATION
 # ==================================================
 
+# Tkinter after() schedules the next update without freezing the interface.
+# The speed slider controls the delay (in milliseconds) between generations.
 def run_simulation():
 
     global after_id
@@ -1100,6 +1124,7 @@ def reset_generation():
 # 21. RANDOM PATTERN
 # ==================================================
 
+# Start with a fresh grid. Each cell has a 28% chance of being alive.
 def random_pattern():
 
     global grid, generation
@@ -1181,6 +1206,8 @@ def load_pattern(event=None):
 # 23. SAVE PATTERN AND HISTORY
 # ==================================================
 
+# Store the grid and its history as a readable JSON file, so a user can
+# restore the same simulation later.
 def save_pattern():
 
     file_path = filedialog.asksaveasfilename(
@@ -1225,6 +1252,8 @@ def save_pattern():
 # 24. LOAD SAVED PATTERN AND HISTORY
 # ==================================================
 
+# Validate the JSON contents before changing the existing board. The
+# saved dimensions must match 40 x 80 and each cell must be integer 0 or 1.
 def load_saved_pattern():
 
     global grid, generation, population_history
@@ -1721,7 +1750,6 @@ update_stats()
 window.after(100, redraw_grid)
 
 window.mainloop()
-
 
 
 
