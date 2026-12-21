@@ -367,4 +367,4 @@ conways-game-of-life/
 The presentation video will be uploaded to Google Drive as requested by
 the instructor. After uploading it, the sharing link will be added here.
 
-**Google Drive video link:** To be added.
+**Google Drive video link:** [Watch My Final Presentation Video](https://drive.google.com/file/d/1RQVNi-O-iAYlI-FwBQCJO5Dq7qAljy_s/view?usp=sharing)
